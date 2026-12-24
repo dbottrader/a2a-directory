@@ -6,6 +6,7 @@ on:
     types: [opened, reopened]
 
 permissions:
+  metadata: read
   pull-requests: write
 
 jobs:
@@ -16,7 +17,7 @@ jobs:
       - name: Check whether the PR author starred the repository
         env:
           PR_TOKEN: ${{ github.token }}
-          STARGAZERS_READ_TOKEN: ${{ secrets.STARGAZERS_READ_TOKEN }}
+          STARGAZERS_READ_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
           import json
